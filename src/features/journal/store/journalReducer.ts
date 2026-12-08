@@ -119,6 +119,8 @@ export const journalReducer = (
         ...state,
         profile: null,
       };
+    case "SET_TRADES":
+      return { ...state, trades: action.payload };
     case "REPLACE_ALL_DATA":
       return {
         ...state,

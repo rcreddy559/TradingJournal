@@ -3,6 +3,7 @@ import {
   Dispatch,
   ReactNode,
   useContext,
+  useEffect,
   useReducer,
 } from "react";
 import { journalService } from "../api/journalService";
@@ -51,6 +52,15 @@ export function JournalProvider({ children }: { children: ReactNode }) {
     undefined,
     getInitialState,
   );
+  useEffect(() => {
+    let active = true;
+    journalService.loadTrades().then((trades) => {
+      if (active) dispatch({ type: "SET_TRADES", payload: trades });
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
   return (
     <JournalContext.Provider value={{ state, dispatch }}>
       {children}

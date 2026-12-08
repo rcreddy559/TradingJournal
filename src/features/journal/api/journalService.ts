@@ -1,4 +1,5 @@
 import { journalDb } from "../db/journalDb";
+import { csvToTrades, tradesToCsv } from "../lib/tradesFile";
 import {
   AppSettings,
   ChartExercise,
@@ -8,7 +9,6 @@ import {
   TraderProfile,
 } from "../types/trade";
 
-const TRADES_KEY = "trading-journal-trades-v1";
 const STRATEGIES_KEY = "trading-journal-strategies-v1";
 const INSTRUMENTS_KEY = "trading-journal-instruments-v1";
 const EXERCISES_KEY = "trading-journal-exercises-v1";
@@ -175,12 +175,39 @@ const normalizeSettings = (settings: AppSettings): AppSettings => {
   };
 };
 
-const getTrades = (): Trade[] => {
-  return journalDb.read<Trade[]>(TRADES_KEY, []);
+// Trades live only in assets/trades.csv (served by the Vite plugin); this is
+// the in-memory copy, filled by loadTrades() at startup.
+const TRADES_ENDPOINT = "/api/trades";
+let tradesCache: Trade[] = [];
+let tradesWriteQueue: Promise<void> = Promise.resolve();
+
+const getTrades = (): Trade[] => tradesCache;
+
+const loadTrades = async (): Promise<Trade[]> => {
+  try {
+    const response = await fetch(TRADES_ENDPOINT);
+    if (response.ok) tradesCache = csvToTrades(await response.text());
+  } catch {
+    // Server unavailable: keep whatever is in memory.
+  }
+  return tradesCache;
 };
 
 const saveTrades = (trades: Trade[]): void => {
-  journalDb.write(TRADES_KEY, trades);
+  tradesCache = trades;
+  const csv = tradesToCsv(trades);
+  tradesWriteQueue = tradesWriteQueue.then(async () => {
+    try {
+      const response = await fetch(TRADES_ENDPOINT, {
+        method: "PUT",
+        headers: { "Content-Type": "text/csv" },
+        body: csv,
+      });
+      if (!response.ok) throw new Error(String(response.status));
+    } catch (error) {
+      console.error("Failed to save trades to assets/trades.csv", error);
+    }
+  });
 };
 
 const getStrategies = (): Strategy[] => {
@@ -241,6 +268,7 @@ const saveDayNotes = (notes: Record<string, string>): void => {
 
 export const journalService = {
   getTrades,
+  loadTrades,
   saveTrades,
   getStrategies,
   saveStrategies,

@@ -1,4 +1,11 @@
-import { cpSync, existsSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
+import type { IncomingMessage, ServerResponse } from "node:http";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import { defineConfig, Plugin } from "vite";
@@ -24,11 +31,53 @@ const copyExtensionArtifacts = (): Plugin => ({
   },
 });
 
+/**
+ * Dev/preview endpoint that persists trades to `assets/trades.csv`, the single
+ * store for trades (browsers cannot write into the project folder directly).
+ */
+const tradesCsvApi = (): Plugin => {
+  const file = resolve(rootDir, "assets", "trades.csv");
+  const middleware = (
+    req: IncomingMessage,
+    res: ServerResponse,
+    next: () => void,
+  ) => {
+    if (req.url?.split("?")[0] !== "/api/trades") return next();
+    if (req.method === "GET") {
+      res.setHeader("Content-Type", "text/csv; charset=utf-8");
+      res.end(existsSync(file) ? readFileSync(file, "utf8") : "");
+      return;
+    }
+    if (req.method === "PUT") {
+      const chunks: Buffer[] = [];
+      req.on("data", (chunk: Buffer) => chunks.push(chunk));
+      req.on("end", () => {
+        mkdirSync(dirname(file), { recursive: true });
+        writeFileSync(file, Buffer.concat(chunks));
+        res.statusCode = 204;
+        res.end();
+      });
+      return;
+    }
+    res.statusCode = 405;
+    res.end();
+  };
+  return {
+    name: "trades-csv-api",
+    configureServer(server) {
+      server.middlewares.use(middleware);
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(middleware);
+    },
+  };
+};
+
 // Relative base so the built bundle works both when hosted at a web root and
 // when loaded from the `chrome-extension://<id>/` origin as an extension.
 export default defineConfig({
   base: "./",
-  plugins: [react(), copyExtensionArtifacts()],
+  plugins: [react(), copyExtensionArtifacts(), tradesCsvApi()],
   server: {
     // Vite's default host (`localhost`) resolves to `::1` on Windows and binds
     // IPv6 only, so anything reaching 127.0.0.1 gets ERR_CONNECTION_REFUSED.

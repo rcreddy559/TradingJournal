@@ -1,0 +1,1 @@
+id,tradeDate,instrument,segment,strikePrice,optionType,side,entryTime,exitTime,buyPrice,sellPrice,quantity,charges,netPnl,stopLoss,target,tags,screenshot,strategyId,status,notes,emotionBefore,emotionAfter,confidenceScore,mistakeType,executionQuality,entryReason,exitReason,lessonLearned,createdAt,updatedAt

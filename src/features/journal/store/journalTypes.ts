@@ -30,6 +30,7 @@ export type JournalAction =
   | { type: "SET_EDITING_TRADE_ID"; payload: string | null }
   | { type: "SET_START_DATE"; payload: string }
   | { type: "SET_END_DATE"; payload: string }
+  | { type: "SET_TRADES"; payload: Trade[] }
   | { type: "ADD_TRADE"; payload: Trade }
   | { type: "UPDATE_TRADE"; payload: Trade }
   | { type: "DELETE_TRADE"; payload: string }
