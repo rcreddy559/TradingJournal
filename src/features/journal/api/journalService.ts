@@ -83,6 +83,14 @@ export const DEFAULT_STRATEGIES: Strategy[] = [
     createdAt: "2024-01-01T00:00:00.000Z",
   },
   {
+    id: "strategy-rsi-market-structure-zones-pro",
+    name: "RSI Market Structure Zones Pro",
+    rules:
+      "Combine RSI momentum with market structure (HH/HL, LH/LL) and supply/demand zones. Enter on a zone retest when RSI confirms the structure break.",
+    timeframe: "INTRADAY",
+    createdAt: "2024-01-01T00:00:00.000Z",
+  },
+  {
     id: "strategy-cpr-narrow-breakout",
     name: "Narrow CPR Breakout",
     rules:

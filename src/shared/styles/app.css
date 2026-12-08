@@ -815,8 +815,11 @@ pre,
     border-radius: 14px;
     padding: 1.25rem;
     box-shadow: var(--shadow);
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: 0.85rem;
+    max-height: 92vh;
+    overflow: hidden;
 }
 
 .modal-title {
@@ -827,6 +830,7 @@ pre,
 .modal-body {
     display: grid;
     gap: 0.7rem;
+    overflow-y: auto;
 }
 
 .modal-footer {
