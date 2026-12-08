@@ -9,6 +9,7 @@
     "ext:icons": "node scripts/generate-extension-icons.mjs",
     "build:extension": "npm run ext:icons && npm run build",
     "preview": "vite preview",
+    "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest"
   },
@@ -18,11 +19,16 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/papaparse": "^5.5.2",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
     "typescript": "^5.6.2",
+    "typescript-eslint": "^8.75.0",
     "vite": "^8.1.1",
     "vitest": "^2.1.9"
   }
