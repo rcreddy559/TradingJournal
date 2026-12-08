@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Becoming a Full-Time Options Day Trader — Skills & Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SF Mono', Consolas, monospace;
+  --font-serif: 'IBM Plex Serif', Georgia, serif;
+  --bg: #0a0e14;
+  --surface: #131820;
+  --surface-elevated: #1a2030;
+  --surface-recessed: #0d1117;
+  --border: rgba(255,255,255,0.06);
+  --border-bright: rgba(255,255,255,0.12);
+  --text: #e6edf3;
+  --text-dim: #8b949e;
+  --text-bright: #f0f6fc;
+  --accent: #0891b2;
+  --accent-dim: rgba(8,145,178,0.12);
+  --accent-bright: #22d3ee;
+  --teal: #0891b2;
+  --teal-dim: rgba(8,145,178,0.12);
+  --amber: #d97706;
+  --amber-dim: rgba(217,119,6,0.12);
+  --green: #059669;
+  --green-dim: rgba(5,150,105,0.12);
+  --red: #dc2626;
+  --red-dim: rgba(220,38,38,0.12);
+  --purple: #7c3aed;
+  --purple-dim: rgba(124,58,237,0.10);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f8f6f3;
+    --surface: #ffffff;
+    --surface-elevated: #ffffff;
+    --surface-recessed: #f3f0eb;
+    --border: rgba(0,0,0,0.08);
+    --border-bright: rgba(0,0,0,0.15);
+    --text: #1a1a2e;
+    --text-dim: #6b7280;
+    --text-bright: #0d1117;
+    --accent: #0891b2;
+    --accent-dim: rgba(8,145,178,0.08);
+    --accent-bright: #0e7490;
+    --teal: #0891b2;
+    --teal-dim: rgba(8,145,178,0.08);
+    --amber: #b45309;
+    --amber-dim: rgba(180,83,9,0.08);
+    --green: #047857;
+    --green-dim: rgba(4,120,87,0.08);
+    --red: #b91c1c;
+    --red-dim: rgba(185,28,28,0.08);
+    --purple: #6d28d9;
+    --purple-dim: rgba(109,40,217,0.06);
+  }
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  background-image: 
+    radial-gradient(ellipse at 20% 0%, var(--teal-dim) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 40%, var(--amber-dim) 0%, transparent 50%);
+  background-attachment: fixed;
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  overflow-wrap: break-word;
+}
+
+/* === NAV BAR === */
+.nav-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: color-mix(in srgb, var(--bg) 85%, transparent 15%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.nav-bar__brand {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-bright);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-bar__brand::before {
+  content: '';
+  width: 10px; height: 10px;
+  border-radius: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+.nav-bar__links {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+}
+.nav-bar__links a {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-dim);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+.nav-bar__links a:hover {
+  color: var(--accent-bright);
+  background: var(--accent-dim);
+}
+@media (max-width: 768px) {
+  .nav-bar__links { display: none; }
+}
+
+/* === HERO === */
+.hero {
+  padding: 80px 24px 60px;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+.hero__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent-bright);
+  margin-bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.hero__eyebrow::before {
+  content: '';
+  width: 24px; height: 1px;
+  background: var(--accent);
+}
+.hero__eyebrow::after {
+  content: '';
+  width: 24px; height: 1px;
+  background: var(--accent);
+}
+.hero__title {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 5.5vw, 54px);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--text-bright);
+  margin-bottom: 20px;
+  letter-spacing: -1px;
+}
+.hero__subtitle {
+  font-size: 18px;
+  color: var(--text-dim);
+  max-width: 600px;
+  margin: 0 auto 36px;
+  line-height: 1.6;
+}
+.hero__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+.hero__stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px 20px;
+  text-align: center;
+}
+.hero__stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.5px;
+}
+.hero__stat-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--text-dim);
+  margin-top: 6px;
+}
+.hero__stat--danger .hero__stat-value { color: var(--red); }
+.hero__stat--accent .hero__stat-value { color: var(--accent-bright); }
+.hero__stat--warn .hero__stat-value { color: var(--amber); }
+.hero__stat--success .hero__stat-value { color: var(--green); }
+
+/* === SECTION === */
+.section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 60px 24px;
+}
+.section__header {
+  margin-bottom: 48px;
+}
+.section__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent-bright);
+  margin-bottom: 16px;
+}
+.section__num--amber {
+  background: var(--amber-dim);
+  border-color: var(--amber);
+  color: var(--amber);
+}
+.section__title {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 600;
+  color: var(--text-bright);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.section__desc {
+  font-size: 17px;
+  color: var(--text-dim);
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+/* === CARD === */
+.ve-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.ve-card--elevated {
+  background: var(--surface-elevated);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+.ve-card--hero {
+  background: color-mix(in srgb, var(--surface) 92%, var(--accent) 8%);
+  border-color: color-mix(in srgb, var(--border) 50%, var(--accent) 50%);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+}
+.ve-card--recessed {
+  background: var(--surface-recessed);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.06);
+}
+.ve-card__label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent-bright);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ve-card__label::before {
+  content: '';
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.ve-card__label--amber { color: var(--amber); }
+.ve-card__label--green { color: var(--green); }
+.ve-card__label--red { color: var(--red); }
+.ve-card__title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-bright);
+  margin-bottom: 10px;
+}
+.ve-card__desc {
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+/* === SPLIT 30/70 === */
+.split-3070 {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 20px;
+  margin-bottom: 48px;
+}
+@media (max-width: 768px) { .split-3070 { grid-template-columns: 1fr; } }
+
+.split-3070__left .ve-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+}
+.big-percent {
+  font-size: 64px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -2px;
+  line-height: 1;
+}
+.big-percent--small {
+  font-size: 48px;
+}
+.big-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-dim);
+  margin-top: 8px;
+}
+.big-sub {
+  font-size: 13px;
+  color: var(--text-dim);
+  margin-top: 16px;
+  line-height: 1.5;
+}
+
+/* === GREEK CARDS === */
+.greek-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.greek-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px 20px;
+  border-top: 3px solid var(--accent);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.greek-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+.greek-card:nth-child(1) { border-top-color: var(--accent); }
+.greek-card:nth-child(2) { border-top-color: var(--amber); }
+.greek-card:nth-child(3) { border-top-color: var(--red); }
+.greek-card:nth-child(4) { border-top-color: var(--green); }
+.greek-card__symbol {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 6px;
+}
+.greek-card__name {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-bright);
+  margin-bottom: 10px;
+}
+.greek-card__desc {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+.greek-card__example {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-bright);
+  margin-top: 12px;
+  padding: 8px 10px;
+  background: var(--accent-dim);
+  border-radius: 6px;
+  line-height: 1.5;
+}
+
+/* === SKILL CATEGORY === */
+.skill-block {
+  margin-bottom: 40px;
+}
+.skill-block__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.skill-block__icon {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.skill-block__icon--tech { background: var(--teal-dim); color: var(--accent-bright); }
+.skill-block__icon--psy { background: var(--amber-dim); color: var(--amber); }
+.skill-block__title {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-bright);
+}
+
+.subsection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+/* === OPTION CHAIN VISUAL === */
+.option-chain-demo {
+  background: var(--surface-recessed);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 24px 0;
+}
+.option-chain-demo__header {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-bright);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+}
+.option-chain-demo__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+  padding: 10px 20px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+}
+.option-chain-demo__row:last-child { border-bottom: none; }
+.option-chain-demo__row--header {
+  background: var(--surface);
+  font-weight: 600;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.option-chain-demo__strike { font-weight: 700; color: var(--text-bright); text-align: center; }
+.option-chain-demo__call { color: var(--green); }
+.option-chain-demo__put { color: var(--red); }
+.option-chain-demo__oi { color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.option-chain-demo__row--highlight {
+  background: var(--accent-dim);
+}
+@media (max-width: 600px) {
+  .option-chain-demo__row { grid-template-columns: 1fr 1fr 1fr; font-size: 10px; padding: 8px 12px; }
+  .option-chain-demo__row .hide-mobile { display: none; }
+}
+
+/* === RISK METER === */
+.risk-meter {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+.risk-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid;
+  border-radius: 8px;
+  padding: 20px;
+}
+.risk-card--safe { border-left-color: var(--green); }
+.risk-card--danger { border-left-color: var(--red); }
+.risk-card--warn { border-left-color: var(--amber); }
+.risk-card__title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.risk-card__desc {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+.risk-card__formula {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  margin-top: 10px;
+  padding: 8px 10px;
+  background: var(--surface-recessed);
+  border-radius: 6px;
+  color: var(--text);
+}
+
+/* === JOURNAL ENTRY === */
+.journal-demo {
+  background: var(--surface-recessed);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 24px 0;
+}
+.journal-demo__header {
+  padding: 10px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.journal-demo__body {
+  padding: 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  color: var(--text);
+}
+.journal-demo__body .key { color: var(--accent-bright); font-weight: 600; }
+.journal-demo__body .val { color: var(--text-dim); }
+.journal-demo__body .pos { color: var(--green); }
+.journal-demo__body .neg { color: var(--red); }
+.journal-demo__body .note { color: var(--amber); font-style: italic; }
+
+/* === ROADMAP TIMELINE === */
+.timeline {
+  position: relative;
+  padding-left: 40px;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent), var(--amber), var(--green));
+  border-radius: 2px;
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 48px;
+}
+.timeline-item:last-child { margin-bottom: 0; }
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -33px;
+  top: 6px;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 3px solid var(--accent);
+  z-index: 1;
+}
+.timeline-item:nth-child(2)::before { border-color: var(--amber); }
+.timeline-item:nth-child(3)::before { border-color: var(--amber); }
+.timeline-item:nth-child(4)::before { border-color: var(--green); }
+.timeline-item__phase {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent-bright);
+  margin-bottom: 6px;
+}
+.timeline-item:nth-child(2) .timeline-item__phase { color: var(--amber); }
+.timeline-item:nth-child(3) .timeline-item__phase { color: var(--amber); }
+.timeline-item:nth-child(4) .timeline-item__phase { color: var(--green); }
+.timeline-item__title {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-bright);
+  margin-bottom: 6px;
+}
+.timeline-item__duration {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-bottom: 16px;
+}
+.timeline-item__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+.mini-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+}
+.mini-card__label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+.mini-card__text {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.5;
+}
+.mini-card__target {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-bright);
+  margin-top: 8px;
+  padding: 4px 8px;
+  background: var(--accent-dim);
+  border-radius: 4px;
+  display: inline-block;
+}
+
+/* === PROGRESS BARS === */
+.progress-section { margin: 24px 0; }
+.progress-item { margin-bottom: 20px; }
+.progress-item__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.progress-item__label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+.progress-item__value {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-bright);
+}
+.progress-bar {
+  height: 8px;
+  background: var(--surface-recessed);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.progress-bar__fill {
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+  animation: fillBar 1s ease-out forwards;
+  transform-origin: left;
+}
+.progress-bar__fill--amber { background: linear-gradient(90deg, var(--amber), #f59e0b); }
+.progress-bar__fill--green { background: linear-gradient(90deg, var(--green), #10b981); }
+@keyframes fillBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .progress-bar__fill { animation: none; transform: scaleX(1); } }
+
+/* === CHECKLIST === */
+.checklist {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin: 24px 0;
+}
+.checklist__title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent-bright);
+  margin-bottom: 16px;
+}
+.checklist__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.checklist__item:last-child { border-bottom: none; }
+.checklist__box {
+  width: 20px; height: 20px;
+  border: 2px solid var(--border-bright);
+  border-radius: 5px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  position: relative;
+}
+.checklist__box--done {
+  background: var(--green);
+  border-color: var(--green);
+}
+.checklist__box--done::after {
+  content: '';
+  position: absolute;
+  left: 5px; top: 2px;
+  width: 6px; height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* === CALLOUT === */
+.callout {
+  padding: 20px 24px;
+  border-radius: 10px;
+  border-left: 4px solid;
+  margin: 24px 0;
+}
+.callout--warning {
+  border-left-color: var(--amber);
+  background: var(--amber-dim);
+}
+.callout--danger {
+  border-left-color: var(--red);
+  background: var(--red-dim);
+}
+.callout--info {
+  border-left-color: var(--accent);
+  background: var(--accent-dim);
+}
+.callout--success {
+  border-left-color: var(--green);
+  background: var(--green-dim);
+}
+.callout__title {
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+.callout__text {
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+/* === STRATEGY TABLE === */
+.strategy-table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 24px 0;
+}
+.strategy-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.strategy-table th {
+  background: var(--surface-elevated);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--border-bright);
+  white-space: nowrap;
+}
+.strategy-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.strategy-table tbody tr:last-child td { border-bottom: none; }
+.strategy-table tbody tr:hover { background: var(--accent-dim); }
+.strategy-table .level {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.level--beginner { background: var(--green-dim); color: var(--green); }
+.level--intermediate { background: var(--amber-dim); color: var(--amber); }
+.level--advanced { background: var(--red-dim); color: var(--red); }
+
+/* === DATA TABLE === */
+.data-table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 24px 0;
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.data-table th {
+  background: var(--surface-elevated);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--border-bright);
+}
+.data-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.data-table tbody tr:nth-child(even) { background: var(--accent-dim); }
+.data-table tbody tr:last-child td { border-bottom: none; }
+
+/* === DAY ROUTINE === */
+.routine-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 24px 0;
+}
+.routine-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+}
+.routine-card__time {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-bright);
+  margin-bottom: 8px;
+}
+.routine-card__activity {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-bright);
+  margin-bottom: 4px;
+}
+.routine-card__detail {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+/* === ANIMATIONS === */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in {
+  animation: fadeUp 0.5s ease-out both;
+  animation-delay: calc(var(--i, 0) * 0.06s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-in { animation: none; opacity: 1; }
+}
+
+/* === DIVIDER === */
+.divider {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.divider hr {
+  border: none;
+  height: 1px;
+  background: var(--border);
+}
+
+/* === FOOTER === */
+.footer {
+  text-align: center;
+  padding: 48px 24px;
+  font-size: 13px;
+  color: var(--text-dim);
+  border-top: 1px solid var(--border);
+  margin-top: 40px;
+}
+.footer__disclaimer {
+  font-size: 11px;
+  max-width: 600px;
+  margin: 12px auto 0;
+  line-height: 1.6;
+  color: var(--text-dim);
+  opacity: 0.7;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav-bar">
+  <div class="nav-bar__brand">F&O ROADMAP</div>
+  <ul class="nav-bar__links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#checklist">Checklist</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero__eyebrow">Deep Dive · Points 3 & 5</div>
+  <h1 class="hero__title">Skills You Must Master & The Roadmap to Go Full-Time</h1>
+  <p class="hero__subtitle">An in-depth breakdown of the technical knowledge, psychological discipline, and step-by-step plan needed to become a full-time options day trader in the Indian share market.</p>
+  <div class="hero__stats">
+    <div class="hero__stat hero__stat--danger">
+      <div class="hero__stat-value">87.7%</div>
+      <div class="hero__stat-label">Traders Lose</div>
+    </div>
+    <div class="hero__stat hero__stat--accent">
+      <div class="hero__stat-value">2-3 yrs</div>
+      <div class="hero__stat-label">Realistic Timeline</div>
+    </div>
+    <div class="hero__stat hero__stat--warn">
+      <div class="hero__stat-value">70%</div>
+      <div class="hero__stat-label">Is Psychology</div>
+    </div>
+    <div class="hero__stat hero__stat--success">
+      <div class="hero__stat-value">1-2%</div>
+      <div class="hero__stat-label">Risk Per Trade</div>
+    </div>
+  </div>
+</header>
+
+<div class="divider"><hr></div>
+
+<!-- ============ SECTION 3: SKILLS ============ -->
+<section class="section" id="skills">
+  <div class="section__header fade-in" style="--i:0">
+    <div class="section__num">03</div>
+    <h2 class="section__title">Skills You Must Master Before Going Full-Time</h2>
+    <p class="section__desc">Most people think trading is about charts and patterns. Those matter — but they're only 30% of the game. The other 70% is risk management, psychology, and discipline. Here's the full breakdown.</p>
+  </div>
+
+  <!-- 30/70 SPLIT -->
+  <div class="split-3070 fade-in" style="--i:1">
+    <div class="split-3070__left">
+      <div class="ve-card ve-card--elevated">
+        <div class="big-percent" style="color: var(--accent-bright);">30%</div>
+        <div class="big-label">Technical Knowledge</div>
+        <div class="big-sub">Greeks, option chain, charts, indicators — the mechanics of how options pricing works.</div>
+      </div>
+    </div>
+    <div class="split-3070__left">
+      <div class="ve-card ve-card--hero">
+        <div class="big-percent" style="color: var(--amber);">70%</div>
+        <div class="big-label">Psychology & Discipline</div>
+        <div class="big-sub">Position sizing, stop-loss discipline, emotional control, journaling — what keeps you alive long enough to profit.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TECHNICAL SKILLS ===== -->
+  <div class="skill-block fade-in" style="--i:2">
+    <div class="skill-block__header">
+      <div class="skill-block__icon skill-block__icon--tech">T</div>
+      <h3 class="skill-block__title">Technical Knowledge (~30%)</h3>
+    </div>
+
+    <!-- GREEKS -->
+    <div class="ve-card ve-card--elevated" style="margin-bottom: 24px;">
+      <div class="ve-card__label">Option Greeks — The Core Engine</div>
+      <h4 class="ve-card__title">Delta, Gamma, Theta, Vega — What They Mean</h4>
+      <p class="ve-card__desc">Greeks are mathematical values that tell you exactly how an option's premium reacts to changes in price, time, and volatility. Without understanding these, you are gambling blind.</p>
+      
+      <div class="greek-grid">
+        <div class="greek-card">
+          <div class="greek-card__symbol">DELTA</div>
+          <div class="greek-card__name">Price Sensitivity</div>
+          <div class="greek-card__desc">How much your option premium moves when the underlying moves by ₹1.</div>
+          <div class="greek-card__example">ATM CE delta = 0.5 → Nifty moves ₹10, premium moves ₹5</div>
+        </div>
+        <div class="greek-card">
+          <div class="greek-card__symbol">GAMMA</div>
+          <div class="greek-card__name">Rate of Delta Change</div>
+          <div class="greek-card__desc">How fast delta itself changes. High gamma means rapid premium swings — both profit and loss.</div>
+          <div class="greek-card__example">High gamma near expiry → volatile P&L</div>
+        </div>
+        <div class="greek-card">
+          <div class="greek-card__symbol">THETA</div>
+          <div class="greek-card__name">Time Decay</div>
+          <div class="greek-card__desc">How much premium erodes each day simply from time passing. The silent killer for option buyers.</div>
+          <div class="greek-card__example">ATM options lose 1-3% of premium daily</div>
+        </div>
+        <div class="greek-card">
+          <div class="greek-card__symbol">VEGA</div>
+          <div class="greek-card__name">Volatility Sensitivity</div>
+          <div class="greek-card__desc">How much premium changes when implied volatility (IV) shifts. High IV = expensive options.</div>
+          <div class="greek-card__example">IV crush post-event → premiums collapse</div>
+        </div>
+      </div>
+
+      <div class="callout callout--warning">
+        <div class="callout__title">Why Greeks Matter More Than Charts</div>
+        <div class="callout__text">You can be right about market direction and still lose money. If you buy a call when IV is very high, and the event passes (budget, RBI policy), IV drops — premiums collapse even if the index moved up. This is called <strong>IV crush</strong>. Understanding Vega prevents this trap.</div>
+      </div>
+    </div>
+
+    <!-- OPTION CHAIN -->
+    <div class="ve-card ve-card--elevated" style="margin-bottom: 24px;">
+      <div class="ve-card__label">Option Chain Reading — Where the Money Is</div>
+      <h4 class="ve-card__title">Reading Open Interest Like a Map</h4>
+      <p class="ve-card__desc">The option chain shows Open Interest (OI) at every strike price. OI buildup reveals where large traders are positioning — and these levels act as support and resistance.</p>
+
+      <div class="option-chain-demo">
+        <div class="option-chain-demo__header">
+          <span>NIFTY OPTION CHAIN (Sample)</span>
+          <span>Expiry: Thursday</span>
+        </div>
+        <div class="option-chain-demo__row option-chain-demo__row--header">
+          <div>Call OI</div>
+          <div class="hide-mobile">Call Chng</div>
+          <div>Strike</div>
+          <div class="hide-mobile">Put Chng</div>
+          <div>Put OI</div>
+        </div>
+        <div class="option-chain-demo__row">
+          <div class="option-chain-demo__call">12,500</div>
+          <div class="option-chain-demo__call hide-mobile">+850</div>
+          <div class="option-chain-demo__strike">24,500</div>
+          <div class="option-chain-demo__put hide-mobile">-200</div>
+          <div class="option-chain-demo__put">3,200</div>
+        </div>
+        <div class="option-chain-demo__row option-chain-demo__row--highlight">
+          <div class="option-chain-demo__call">28,000</div>
+          <div class="option-chain-demo__call hide-mobile">+2,100</div>
+          <div class="option-chain-demo__strike">24,300</div>
+          <div class="option-chain-demo__put hide-mobile">+1,500</div>
+          <div class="option-chain-demo__put">22,000</div>
+        </div>
+        <div class="option-chain-demo__row">
+          <div class="option-chain-demo__call">8,000</div>
+          <div class="option-chain-demo__call hide-mobile">+300</div>
+          <div class="option-chain-demo__strike">24,000 (ATM)</div>
+          <div class="option-chain-demo__put hide-mobile">+900</div>
+          <div class="option-chain-demo__put">15,500</div>
+        </div>
+        <div class="option-chain-demo__row">
+          <div class="option-chain-demo__call">4,100</div>
+          <div class="option-chain-demo__call hide-mobile">-150</div>
+          <div class="option-chain-demo__strike">23,800</div>
+          <div class="option-chain-demo__put hide-mobile">+1,800</div>
+          <div class="option-chain-demo__put">18,000</div>
+        </div>
+      </div>
+
+      <div class="subsection-grid">
+        <div class="mini-card">
+          <div class="mini-card__label">PCR > 1.5</div>
+          <div class="mini-card__text">More puts being bought than calls → bullish sentiment. Traders are hedging against downside.</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card__label">PCR < 0.7</div>
+          <div class="mini-card__text">More calls being bought than puts → bearish sentiment. Traders expect a fall.</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card__label">Max Pain</div>
+          <div class="mini-card__text">The strike where maximum options expire worthless. Price tends to gravitate here on expiry day.</div>
+        </div>
+      </div>
+
+      <div class="callout callout--info">
+        <div class="callout__title">Key Insight</div>
+        <div class="callout__text">Reading the option chain once is useless. Skilled traders track <strong>how OI shifts during the day</strong> — especially at key strikes. If price is rising but Call OI is aggressively building at a level, it signals strong resistance (possible call writing). This helps you avoid buying right into a trap.</div>
+      </div>
+    </div>
+
+    <!-- TECHNICAL ANALYSIS -->
+    <div class="ve-card ve-card--elevated" style="margin-bottom: 24px;">
+      <div class="ve-card__label">Technical Analysis — Price Action & Indicators</div>
+      <h4 class="ve-card__title">Reading Charts Without Drowning in Indicators</h4>
+      <p class="ve-card__desc">Technical analysis gives you entry and exit timing. But indicators are lagging tools — they confirm what already happened. Price action comes first; indicators confirm.</p>
+
+      <div class="subsection-grid">
+        <div class="mini-card">
+          <div class="mini-card__label">Must Know</div>
+          <div class="mini-card__text">Candlestick patterns (engulfing, doji, hammer), support & resistance levels, trendlines, supply & demand zones</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card__label">Indicators</div>
+          <div class="mini-card__text">VWAP (intraday gold standard), RSI (momentum), Moving Averages (20/50 EMA), Bollinger Bands (volatility)</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card__label">Multi-Timeframe</div>
+          <div class="mini-card__text">Check higher timeframe (1H/4H) for trend, lower timeframe (5min/15min) for entry. Never trade only one timeframe.</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card__label">Key Events</div>
+          <div class="mini-card__text">Budget day, RBI policy, Fed meetings, quarterly results. Reduce position size by 50% on these days — volatility is unpredictable.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEBI / MARGIN -->
+    <div class="ve-card ve-card--elevated" style="margin-bottom: 24px;">
+      <div class="ve-card__label">Margin Mechanics & SEBI Rules</div>
+      <h4 class="ve-card__title">Understanding How Capital Is Locked</h4>
+      <p class="ve-card__desc">SEBI's 2026 rules changed how much capital you need and how it must be held. If you don't understand margin mechanics, you'll be surprised by blocked funds and forced exits.</p>
+
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>What It Means</th>
+              <th>Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>50:50 Cash Margin</td>
+              <td>50% of margin must be cash/cash-equivalents</td>
+              <td>Pledged shares alone won't work anymore</td>
+            </tr>
+            <tr>
+              <td>Higher STT</td>
+              <td>0.15% on options premium</td>
+              <td>Directly hits high-frequency traders</td>
+            </tr>
+            <tr>
+              <td>Larger Lot Sizes</td>
+              <td>Minimum contract value ₹15-20 lakh</td>
+              <td>Accounts under ₹2-3L priced out of multi-lot</td>
+            </tr>
+            <tr>
+              <td>Intraday Position Monitoring</td>
+              <td>Random snapshots, not just EOD</td>
+              <td>Can be flagged mid-session</td>
+            </tr>
+            <tr>
+              <td>One Weekly Expiry/Exchange</td>
+              <td>Reduces overtrading on expiry day</td>
+              <td>Less speculation opportunity</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PSYCHOLOGY & RISK MANAGEMENT ===== -->
+  <div class="skill-block fade-in" style="--i:3">
+    <div class="skill-block__header">
+      <div class="skill-block__icon skill-block__icon--psy">P</div>
+      <h3 class="skill-block__title">Risk Management & Psychology (~70%)</h3>
+    </div>
+
+    <div class="callout callout--danger">
+      <div class="callout__title">The Uncomfortable Truth</div>
+      <div class="callout__text">This is where 90% of traders fail. Not because they lack intelligence — but because the human brain is not wired to handle probabilistic outcomes. You can know every Greek, read every chart, and still blow up your account if your psychology is wrong.</div>
+    </div>
+
+    <!-- POSITION SIZING -->
+    <div class="ve-card ve-card--hero" style="margin-bottom: 24px;">
+      <div class="ve-card__label ve-card__label--green">Position Sizing — The Golden Rule</div>
+      <h4 class="ve-card__title">Risk Only 1-2% of Capital Per Trade</h4>
+      <p class="ve-card__desc">If your trading account has ₹1,00,000, your maximum loss on any single trade should not exceed ₹2,000. This is not a suggestion — it is the single rule that separates professionals from gamblers.</p>
+
+      <div class="risk-meter">
+        <div class="risk-card risk-card--safe">
+          <div class="risk-card__title">1% Risk (Ideal)</div>
+          <div class="risk-card__desc">Capital: ₹1,00,000 → Max loss: ₹1,000</div>
+          <div class="risk-card__formula">Survives 50+ consecutive losses</div>
+        </div>
+        <div class="risk-card risk-card--warn">
+          <div class="risk-card__title">5% Risk (Risky)</div>
+          <div class="risk-card__desc">Capital: ₹1,00,000 → Max loss: ₹5,000</div>
+          <div class="risk-card__formula">Blown account in ~14 consecutive losses</div>
+        </div>
+        <div class="risk-card risk-card--danger">
+          <div class="risk-card__title">10%+ Risk (Gambling)</div>
+          <div class="risk-card__desc">Capital: ₹1,00,000 → Max loss: ₹10,000+</div>
+          <div class="risk-card__formula">Blown account in ~7 consecutive losses</div>
+        </div>
+      </div>
+
+      <div class="callout callout--success">
+        <div class="callout__title">The Math of Survival</div>
+        <div class="callout__text">If you risk 1% per trade, you need to lose 50 trades in a row to lose half your capital — statistically nearly impossible with any decent strategy. At 10% risk, you need just 7 losses. Small capital forces you to over-leverage, which is why most retail traders blow up. <strong>Capital gives opportunity. Discipline gives survival. Skill gives profit.</strong></div>
+      </div>
+    </div>
+
+    <!-- STOP-LOSS -->
+    <div class="ve-card ve-card--elevated" style="margin-bottom: 24px;">
+      <div class="ve-card__label ve-card__label--red">Stop-Loss Discipline</div>
+      <h4 class="ve-card__title">Never Enter a Trade Without a Pre-Defined Exit</h4>
+      <p class="ve-card__desc">A stop-loss is not optional. It is your firewall. Every trade must have an exit defined before entry — both for loss (stop-loss) and profit (target). "I'll manage it when it happens" is how small losses become blown accounts.</p>
+
+      <div class="subsection-grid">
+        <div class="mini-card">
+          <div class="mini-card__label">Hard Stop-Loss</div>
+          <div class="mini-card__text">Place a physical stop-loss order in your trading platform. Not mental — actual order. If premium drops to ₹X, you're out automatically.</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card__label">Time Stop</div>
+          <div class="mini-card__text">If the trade hasn't moved in your favor within a defined time (e.g., 30 minutes for intraday), exit. Don't let theta eat your premium while waiting.</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card__label">Exit Planning</div>
+          <div class="mini-card__text">Professionals define exit BEFORE entry: target, stop-loss, and what to do if price stalls. If price reaches 80% of target but momentum slows, they exit early.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EMOTIONAL REGULATION -->
+    <div class="ve-card ve-card--elevated" style="margin-bottom: 24px;">
+      <div class="ve-card__label ve-card__label--amber">Emotional Regulation</div>
+      <h4 class="ve-card__title">Recognizing & Controlling the Enemy Within</h4>
+      <p class="ve-card__desc">Trading is not about being Zen. It's about recognizing when you're angry, fearful, or greedy — and not acting on those emotions. The market doesn't create these emotions; it reveals what's already inside you.</p>
+
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Emotion</th>
+              <th>How It Shows Up</th>
+              <th>The Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Revenge Trading</td>
+              <td>After a loss, you immediately take a bigger position to "recover"</td>
+              <td>Walk away after 2 consecutive losses. No exceptions.</td>
+            </tr>
+            <tr>
+              <td>FOMO</td>
+              <td>Seeing a missed move, you chase the trade at a bad price</td>
+              <td>If setup is missed, wait for the next one. There's always another trade.</td>
+            </tr>
+            <tr>
+              <td>Overconfidence</td>
+              <td>After a winning streak, you increase position size dramatically</td>
+              <td>Professionals reduce size after wins to protect capital.</td>
+            </tr>
+            <tr>
+              <td>Hope Trading</td>
+              <td>Holding a losing position, "hoping" it comes back</td>
+              <td>Stop-loss exits automatically. Hope is not a strategy.</td>
+            </tr>
+            <tr>
+              <td>Forced Trading</td>
+              <td>Needing to "make something" today to pay bills</td>
+              <td>Never trade with money you need for living expenses.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TRADING JOURNAL -->
+    <div class="ve-card ve-card--elevated" style="margin-bottom: 24px;">
+      <div class="ve-card__label">Trading Journal — Your Most Important Tool</div>
+      <h4 class="ve-card__title">If You Don't Journal, You're Not Trading — You're Gambling</h4>
+      <p class="ve-card__desc">Every professional trader journals every trade. Not because it's fun — but because without data on your own behavior, you will repeat the same mistakes forever. The journal is where you discover your patterns, your weaknesses, and eventually your edge.</p>
+
+      <div class="journal-demo">
+        <div class="journal-demo__header">
+          <span>● TRADE JOURNAL — SAMPLE ENTRY</span>
+        </div>
+        <div class="journal-demo__body"><span class="key">Date:</span> <span class="val">15-Aug-2026 (Thursday)</span>
+<span class="key">Instrument:</span> <span class="val">NIFTY 24,000 CE (Weekly)</span>
+<span class="key">Entry:</span> <span class="val">₹145 at 10:15 AM</span>
+<span class="key">Reason:</span> <span class="val">VWAP reclaim + PCR 1.6 + Call OI unwinding at 24,300</span>
+<span class="key">Stop-Loss:</span> <span class="val">₹115 (pre-placed order)</span>
+<span class="key">Target:</span> <span class="val">₹200 (2:1 risk-reward)</span>
+<span class="key">Exit:</span> <span class="val">₹185 at 11:45 AM (target hit)</span>
+<span class="key">P&L:</span> <span class="pos">+₹2,275 (1 lot of 75)</span>
+<span class="key">Risk:</span> <span class="val">₹2,250 (1.1% of ₹2L capital)</span>
+<span class="key">Emotion:</span> <span class="note">Felt urge to hold for ₹220. Exited at target as planned. Good discipline.</span>
+<span class="key">Lesson:</span> <span class="note">VWAP reclaim + OI confirmation works well in trending markets.
+        Avoid this setup on expiry day — theta crush is brutal.</span></div>
+      </div>
+
+      <div class="callout callout--info">
+        <div class="callout__title">What to Track in Your Journal</div>
+        <div class="callout__text">Entry price, exit price, reason for entry, stop-loss level, target, P&L, risk percentage, emotional state during the trade, and most importantly — <strong>what you'd do differently</strong>. Review weekly. Patterns will emerge within 3 months.</div>
+      </div>
+    </div>
+
+    <!-- DAILY ROUTINE -->
+    <div class="ve-card ve-card--elevated" style="margin-bottom: 24px;">
+      <div class="ve-card__label">Daily Routine of a Professional Trader</div>
+      <h4 class="ve-card__title">It's an 8-10 Hour Workday, Not Just Market Hours</h4>
+      <p class="ve-card__desc">The market is open 9:15 AM to 3:30 PM. But a professional trader's day starts much earlier and ends much later. The work done before and after market hours is what makes the trades during market hours profitable.</p>
+
+      <div class="routine-grid">
+        <div class="routine-card">
+          <div class="routine-card__time">7:00 - 9:00 AM</div>
+          <div class="routine-card__activity">Pre-Market Analysis</div>
+          <div class="routine-card__detail">Global markets (US, Asia), SGX Nifty, OI data from previous day, key levels, news & events</div>
+        </div>
+        <div class="routine-card">
+          <div class="routine-card__time">9:15 - 10:00 AM</div>
+          <div class="routine-card__activity">Observation Phase</div>
+          <div class="routine-card__detail">Let the market settle. Identify trend, PCR, OI shifts. No trades in the first 15-20 minutes unless setup is exceptional.</div>
+        </div>
+        <div class="routine-card">
+          <div class="routine-card__time">10:00 AM - 2:30 PM</div>
+          <div class="routine-card__activity">Active Trading</div>
+          <div class="routine-card__detail">2-3 high-quality setups max. Execute pre-planned entries with stop-loss and target defined.</div>
+        </div>
+        <div class="routine-card">
+          <div class="routine-card__time">2:30 - 3:30 PM</div>
+          <div class="routine-card__activity">Expiry/Closing Phase</div>
+          <div class="routine-card__detail">Avoid new trades. Manage existing positions. Expiry day = high theta decay + sharp moves.</div>
+        </div>
+        <div class="routine-card">
+          <div class="routine-card__time">3:30 - 5:30 PM</div>
+          <div class="routine-card__activity">Post-Market Review</div>
+          <div class="routine-card__detail">Update journal for every trade. Review what worked, what didn't. Plan next day's levels and setups.</div>
+        </div>
+        <div class="routine-card">
+          <div class="routine-card__time">Weekly</div>
+          <div class="routine-card__activity">Weekly Review</div>
+          <div class="routine-card__detail">Analyze win rate, profit factor, max drawdown. Adjust strategy. Study mistakes. Read & learn continuously.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STRATEGY EVOLUTION -->
+    <div class="ve-card ve-card--elevated">
+      <div class="ve-card__label">Strategy Evolution — From Beginner to Professional</div>
+      <h4 class="ve-card__title">The Path of Progression</h4>
+      <p class="ve-card__desc">You don't start with complex strategies. You earn the right to use them by mastering simpler ones first. Each stage builds on the previous one's lessons.</p>
+
+      <div class="strategy-table-wrap">
+        <table class="strategy-table">
+          <thead>
+            <tr>
+              <th>Stage</th>
+              <th>Strategy Type</th>
+              <th>Capital Needed</th>
+              <th>Reward</th>
+              <th>Risk</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="level level--beginner">Beginner</span></td>
+              <td>Option Buying (Calls/Puts)</td>
+              <td>Low — just premium cost</td>
+              <td>Unlimited upside, fixed max loss</td>
+              <td>Theta works against you daily</td>
+            </tr>
+            <tr>
+              <td><span class="level level--intermediate">Intermediate</span></td>
+              <td>Spreads (Bull Call, Bear Put)</td>
+              <td>Lower than naked buying</td>
+              <td>Defined risk-reward, lower cost</td>
+              <td>Capped profit, still needs direction right</td>
+            </tr>
+            <tr>
+              <td><span class="level level--advanced">Advanced</span></td>
+              <td>Option Selling (Iron Condors, Covered Calls)</td>
+              <td>High — margin required</td>
+              <td>Steady premium income, theta works for you</td>
+              <td>Naked selling = unlimited risk. Must hedge.</td>
+            </tr>
+            <tr>
+              <td><span class="level level--advanced">Professional</span></td>
+              <td>Hedged Strategies (Delta-Neutral, Greeks Management)</td>
+              <td>Very high — multi-leg positions</td>
+              <td>Consistent returns across market regimes</td>
+              <td>Complex. Requires deep Greeks knowledge.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout--success">
+        <div class="callout__title">Key Progression Insight</div>
+        <div class="callout__text">Option selling with hedging is the most sustainable professional model. It requires more capital and deeper knowledge, but it shifts theta from your enemy to your ally. Most full-time professionals sell options with hedges rather than buying them — because time decay becomes a daily income source instead of a daily loss.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><hr></div>
+
+<!-- ============ SECTION 5: ROADMAP ============ -->
+<section class="section" id="roadmap">
+  <div class="section__header fade-in" style="--i:0">
+    <div class="section__num section__num--amber">05</div>
+    <h2 class="section__title">The Step-by-Step Roadmap</h2>
+    <p class="section__desc">This is a 2-3 year project, not a weekend decision. The timeline below is what actually works. Rushing any phase is how accounts blow up. Each phase has clear goals — don't move to the next until you've met them.</p>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="timeline">
+    <!-- PHASE 1 -->
+    <div class="timeline-item fade-in" style="--i:1">
+      <div class="timeline-item__phase">Phase 1 — Foundation</div>
+      <h3 class="timeline-item__title">Learn, Observe, Paper Trade</h3>
+      <div class="timeline-item__duration">Months 1-6</div>
+      <div class="timeline-item__cards">
+        <div class="mini-card">
+          <div class="mini-card__label">What to Do</div>
+          <div class="mini-card__text">Learn options basics, all four Greeks, option chain mechanics, expiry dynamics. Watch the market daily without trading. Understand how premiums move.</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card__label">Paper Trading</div>
+          <div class="mini-card__text">Use virtual platforms to practice. Execute 20-30 paper trades. Track entries, exits, and reasons — as if real money is at stake.</div>
+          <div class="mini-card__target">Goal: 55%+ win rate in paper trading</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card__label">Expense Calculation</div>
+          <div class="mini-card__text">Pull 6 months of bank statements. Calculate your true monthly expenses: rent, EMIs, food, school fees, medicines. Add 15% buffer.</div>
+          <div class="mini-card__target">This number drives everything else</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card__label">Resources</div>
+          <div class="mini-card__text">Free YouTube content, NSE option chain, Zerodha Varsity (free), paper trading apps. Do NOT pay for expensive courses yet.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 2 -->
+    <div class="timeline-item fade-in" style="--i:2">
+      <div class="timeline-item__phase">Phase 2 — System Building & Small Capital</div>
+      <h3 class="timeline-item__title">Build, Backtest, Go Live Small</h3>
+      <div class="timeline-item__duration">Months 7-12</div>
+      <div class="timeline-item__cards">
+        <div class="mini-card">
+          <div class="mini-card__label">Build a System</div>
+          <div class="mini-card__text">Define entry conditions (5+ confirmations: PCR, OI, VWAP, RSI, VIX). Define exit conditions (stop-loss, target, time stop). Define position sizing rules (1-2% risk).</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card__label">Backtest</div>
+          <div class="mini-card__text">Run your system on 6-12 months of historical data. Calculate accuracy, profit factor (gross profit ÷ gross loss), max drawdown, recovery time.</div>
+          <div class="mini-card__target">Must have: 60%+ accuracy & profit factor >1.5</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card__label">Go Live Small</div>
+          <div class="mini-card__text">Start with ₹50,000 real capital. Single lot only. Strict 2% risk rule. This is where psychology changes — real money feels different.</div>
+          <div class="mini-card__target">Max loss per trade: ₹1,000</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card__label">Journal Everything</div>
+          <div class="mini-card__text">Every trade: entry, exit, reason, emotion, lesson. Review weekly. You'll discover patterns in your mistakes within 3 months.</div>
+        </div>
+      </div>
+
+      <div class="callout callout--warning" style="margin-top: 16px;">
+        <div class="callout__title">The Real Money Effect</div>
+        <div class="callout__text">Paper trading builds knowledge. Real trading builds character. The first ₹50,000 will teach you more about yourself than any course. The goal is not profit — it's to survive long enough to learn. If you lose this ₹50,000, consider it tuition. If you can't handle losing ₹50,000, you cannot handle trading full-time.</div>
+      </div>
+    </div>
+
+    <!-- PHASE 3 -->
+    <div class="timeline-item fade-in" style="--i:3">
+      <div class="timeline-item__phase">Phase 3 — Consistency & Scaling</div>
+      <h3 class="timeline-item__title">Prove Your Edge Across Market Regimes</h3>
+      <div class="timeline-item__duration">Year 2</div>
+      <div class="timeline-item__cards">
+        <div class="mini-card">
+          <div class="mini-card__label">Scale Capital</div>
+          <div class="mini-card__text">If profitable in Phase 2, scale to ₹1-2 lakh. Still single lot, occasionally 2 lots if risk allows. Never break the 2% rule.</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card__label">Market Regime Testing</div>
+          <div class="mini-card__text">You must trade through: bull market, bear market, sideways market, budget day, election day, global crash, RBI policy. Each regime teaches different lessons.</div>
+          <div class="mini-card__target">12 months of profitability across regimes</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card__label">Build Your Runway</div>
+          <div class="mini-card__text">While still employed, save aggressively. Build 24 months of living expenses in liquid funds. This is separate from trading capital.</div>
+          <div class="mini-card__target">24 months of expenses saved</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card__label">Health Insurance</div>
+          <div class="mini-card__text">Buy family floater + top-up + critical illness. Pre-existing disease waiting periods can run up to 36 months. Buy before you resign.</div>
+          <div class="mini-card__target">Independent insurance in place</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card__label">Clear Debt</div>
+          <div class="mini-card__text">Pay off all credit cards and personal loans at 18-36% interest. These create EMI pressure, which forces bad trades in bad weeks.</div>
+          <div class="mini-card__target">Zero high-interest debt</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card__label">Family Alignment</div>
+          <div class="mini-card__text">Walk spouse, parents, in-laws through the plan. Explain the runway, worst case, and timeline. Pressure from home is the #1 factor that turns good plans into panic exits.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 4 -->
+    <div class="timeline-item fade-in" style="--i:4">
+      <div class="timeline-item__phase">Phase 4 — Going Full-Time</div>
+      <h3 class="timeline-item__title">The Switch — Only When Everything Is in Place</h3>
+      <div class="timeline-item__duration">Year 3 (if all criteria met)</div>
+      <div class="timeline-item__cards">
+        <div class="mini-card">
+          <div class="mini-card__label">Minimum Capital</div>
+          <div class="mini-card__text">₹15-25 lakh trading capital (₹40 lakh ideal). Separate from savings, emergency fund, and living expenses.</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card__label">Track Record</div>
+          <div class="mini-card__text">12-month audited P&L showing consistent profitability. At least 2 profitable years of part-time trading.</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card__label">Runway</div>
+          <div class="mini-card__text">24 months of living expenses in liquid funds. Untouchable except for emergencies. This is what lets you trade without panic.</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card__label">Test Run</div>
+          <div class="mini-card__text">Take 3-4 weeks of leave from your job. Trade as if full-time. Notice what shifts: sleep, screen time, discipline, relationship with losses.</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card__label">Plan B Trigger</div>
+          <div class="mini-card__text">"If my capital drops below X by date Y, I go back to a job." Write it down. Tell your spouse. This makes failure survivable, not catastrophic.</div>
+          <div class="mini-card__target">Written, specific, shared</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card__label">CA Hired</div>
+          <div class="mini-card__text">Hire a CA who understands traders. File ITR-3 (business income). Costs ₹5,000-10,000/year. Penalties for mistakes are far worse.</div>
+        </div>
+      </div>
+
+      <div class="callout callout--danger" style="margin-top: 16px;">
+        <div class="callout__title">Do NOT Quit Your Job Until...</div>
+        <div class="callout__text">You have: (1) 12 months of consistent profitability across different market regimes, (2) ₹15-40 lakh trading capital, (3) 24 months of living expenses saved, (4) independent health insurance, (5) zero high-interest debt, (6) family alignment, and (7) a written Plan B trigger. If any of these are missing, you are not ready. "Quitting first and figuring it out later is how careers and savings get burnt together."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INCOME EXPECTATIONS -->
+  <div class="ve-card ve-card--elevated fade-in" style="--i:5; margin-top: 48px;">
+    <div class="ve-card__label">Income Expectations — What's Actually Realistic</div>
+    <h4 class="ve-card__title">Setting Realistic Return Targets</h4>
+    <p class="ve-card__desc">Social media is filled with traders claiming "5% per week easily." This is almost always false. Here's what real, skilled traders actually achieve:</p>
+
+    <div class="progress-section">
+      <div class="progress-item">
+        <div class="progress-item__header">
+          <span class="progress-item__label">2-4% per month</span>
+          <span class="progress-item__value">Very Respectable</span>
+        </div>
+        <div class="progress-bar"><div class="progress-bar__fill" style="width: 35%;"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-item__header">
+          <span class="progress-item__label">25-40% annual return</span>
+          <span class="progress-item__value">Excellent</span>
+        </div>
+        <div class="progress-bar"><div class="progress-bar__fill" style="width: 60%;"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-item__header">
+          <span class="progress-item__label">50%+ annual return</span>
+          <span class="progress-item__value">Extremely Rare</span>
+        </div>
+        <div class="progress-bar"><div class="progress-bar__fill progress-bar__fill--amber" style="width: 85%;"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-item__header">
+          <span class="progress-item__label">5% per week (social media claims)</span>
+          <span class="progress-item__value">Almost Impossible</span>
+        </div>
+        <div class="progress-bar"><div class="progress-bar__fill progress-bar__fill--green" style="width: 98%;"></div></div>
+      </div>
+    </div>
+
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Timeline</th>
+            <th>Expected Outcome</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Year 1 (full-time)</td>
+            <td>Break even or lose money</td>
+            <td>This is normal. Most traders go through this.</td>
+          </tr>
+          <tr>
+            <td>Year 2</td>
+            <td>₹2-5 lakh, maybe ₹10 lakh</td>
+            <td>Some traders start finding consistency.</td>
+          </tr>
+          <tr>
+            <td>Year 3+</td>
+            <td>₹20-40 lakh annually</td>
+            <td>If skilled and disciplined. Not guaranteed.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout--danger">
+      <div class="callout__title">The Trading Account Is Not an ATM</div>
+      <div class="callout__text">"Compounding is the only real engine of wealth, but it dies the moment your trading account becomes your ATM." Even if you earn 20% annually but withdraw it all for living expenses, your capital doesn't grow. Meanwhile, inflation reduces real purchasing power year after year. This is why you need ₹40+ lakh capital AND 24 months of living expenses — so you're not forced to withdraw trading profits for rent and groceries.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><hr></div>
+
+<!-- ============ CHECKLIST ============ -->
+<section class="section" id="checklist">
+  <div class="section__header fade-in" style="--i:0">
+    <div class="section__num section__num--amber">✓</div>
+    <h2 class="section__title">Pre-Full-Time Checklist</h2>
+    <p class="section__desc">Print this. Check every box before you resign. If even one is unchecked, you are not ready.</p>
+  </div>
+
+  <div class="checklist fade-in" style="--i:1">
+    <div class="checklist__title">All Items Must Be Checked</div>
+    <div class="checklist__item">
+      <div class="checklist__box"></div>
+      <div>2+ years of part-time trading experience with documented results</div>
+    </div>
+    <div class="checklist__item">
+      <div class="checklist__box"></div>
+      <div>12 months of consistent profitability across different market regimes (bull, bear, sideways, event days)</div>
+    </div>
+    <div class="checklist__item">
+      <div class="checklist__box"></div>
+      <div>Trading capital of ₹15-25 lakh minimum (₹40 lakh ideal), separate from all other savings</div>
+    </div>
+    <div class="checklist__item">
+      <div class="checklist__box"></div>
+      <div>24 months of living expenses saved in liquid funds, untouched</div>
+    </div>
+    <div class="checklist__item">
+      <div class="checklist__box"></div>
+      <div>Independent health insurance (family floater + top-up + critical illness) purchased and active</div>
+    </div>
+    <div class="checklist__item">
+      <div class="checklist__box"></div>
+      <div>All high-interest debt (credit cards, personal loans) fully cleared</div>
+    </div>
+    <div class="checklist__item">
+      <div class="checklist__box"></div>
+      <div>Family aligned — spouse, parents, in-laws informed about the plan, timeline, and worst case</div>
+    </div>
+    <div class="checklist__item">
+      <div class="checklist__box"></div>
+      <div>Plan B trigger written down: "If capital drops below ₹X by date Y, I return to a job"</div>
+    </div>
+    <div class="checklist__item">
+      <div class="checklist__box"></div>
+      <div>CA hired for ITR-3 filing and tax planning</div>
+    </div>
+    <div class="checklist__item">
+      <div class="checklist__box"></div>
+      <div>Trading journal maintained for 12+ months with weekly reviews</div>
+    </div>
+    <div class="checklist__item">
+      <div class="checklist__box"></div>
+      <div>Backtested strategy with 60%+ accuracy and profit factor above 1.5</div>
+    </div>
+    <div class="checklist__item">
+      <div class="checklist__box"></div>
+      <div>Test run completed: 3-4 weeks of leave used to simulate full-time trading</div>
+    </div>
+  </div>
+
+  <div class="callout callout--success fade-in" style="--i:2">
+    <div class="callout__title">The Stock Market Will Still Be There in 2-3 Years</div>
+    <div class="callout__text">It's not going anywhere. If you're meant to be a full-time trader, you will be. But you'll get there by being smart about it, not by rushing it. Build the skill while you still have a salary. Build the runway while you still have a salary. Have the family conversation while you still have a salary. When everything is in place, the switch isn't a leap of faith — it's an obvious next step.</div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>Research compiled from multiple sources including SEBI studies, Groww, StockPathShala, VRD Nation, Candila Education, TradeBrains, and others.</p>
+  <p class="footer__disclaimer">
+    This document is for educational purposes only and does not constitute financial advice. Stock market trading involves substantial risk of loss. Past performance does not guarantee future results. Please consult with a qualified financial advisor before making investment decisions. The Securities and Exchange Board of India (SEBI) does not guarantee the accuracy or completeness of this information.
+  </p>
+</footer>
+
+</body>
+</html>
