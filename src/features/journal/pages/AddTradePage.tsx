@@ -9,6 +9,7 @@ import {
   NOTES_MAX_LENGTH,
   TRADE_REASON_CATEGORIES,
 } from "../constants/tradeForm";
+import { uploadTradeImage, validateImageFile } from "../lib/imageUpload";
 import {
   useJournalActions,
   useJournalSelectors,
@@ -115,9 +116,39 @@ export default function AddTradePage() {
 
   const { managingInstruments, instrumentDraft, editingInstrumentId, editingRules, rulesDraft } = uiState;
 
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imagePreview, setImagePreview] = useState("");
+  const [existingImageUrl, setExistingImageUrl] = useState("");
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (!imageFile) {
+      setImagePreview("");
+      return;
+    }
+    const url = URL.createObjectURL(imageFile);
+    setImagePreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [imageFile]);
+
+  const handleImageChange = (file: File | null) => {
+    if (!file) {
+      setImageFile(null);
+      return;
+    }
+    const error = validateImageFile(file.type, file.size);
+    if (error) {
+      window.alert(error);
+      return;
+    }
+    setImageFile(file);
+  };
+
   useEffect(() => {
     if (!editingTrade) return;
 
+    setImageFile(null);
+    setExistingImageUrl(editingTrade.imageUrl ?? "");
     setForm((prev) => ({
       ...prev,
       tradeDate: editingTrade.tradeDate,
@@ -231,6 +262,8 @@ export default function AddTradePage() {
   ]);
 
   const resetForm = () => {
+    setImageFile(null);
+    setExistingImageUrl("");
     const defaultInst = instruments[0]?.symbol ?? "";
     setForm({
       tradeDate: nowDate,
@@ -356,8 +389,9 @@ export default function AddTradePage() {
     }
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (saving) return;
 
     if (!strategyId) {
       window.alert("Please select a strategy first.");
@@ -374,6 +408,19 @@ export default function AddTradePage() {
         `${riskWarnings.join("\n")}\n\nDo you want to save this trade anyway?`,
       );
       if (!proceed) return;
+    }
+
+    let imageUrl = existingImageUrl || undefined;
+    if (imageFile) {
+      setSaving(true);
+      try {
+        imageUrl = await uploadTradeImage(imageFile);
+      } catch {
+        setSaving(false);
+        window.alert("Image upload failed. The trade was not saved.");
+        return;
+      }
+      setSaving(false);
     }
 
     const entryDateTime = toIsoFromDateTime(tradeDate, entryTime);
@@ -400,6 +447,7 @@ export default function AddTradePage() {
       target: editingTrade?.target,
       tags: editingTrade?.tags ?? [],
       screenshot: editingTrade?.screenshot,
+      imageUrl,
       strategyId,
       status: pnlPreview >= 0 ? "SUCCESSFUL" : "FAILED",
       notes: notes.trim(),
@@ -1005,6 +1053,37 @@ export default function AddTradePage() {
                   {notes.length}/{NOTES_MAX_LENGTH}
                 </span>
               </label>
+
+              <label className="tf-field">
+                <span className="field-caption">Trade Image</span>
+                <input
+                  type="file"
+                  accept="image/png,image/jpeg,image/gif,image/webp"
+                  onChange={(event) => {
+                    handleImageChange(event.target.files?.[0] ?? null);
+                    event.target.value = "";
+                  }}
+                />
+              </label>
+              {(imagePreview || existingImageUrl) && (
+                <div className="trade-image-preview">
+                  <img
+                    src={imagePreview || existingImageUrl}
+                    alt="Trade attachment preview"
+                    className="screenshot-preview"
+                  />
+                  <button
+                    type="button"
+                    className="secondary"
+                    onClick={() => {
+                      setImageFile(null);
+                      setExistingImageUrl("");
+                    }}
+                  >
+                    Remove image
+                  </button>
+                </div>
+              )}
             </section>
           </div>
         </div>

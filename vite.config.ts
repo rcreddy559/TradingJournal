@@ -11,6 +11,16 @@ import { dirname, resolve } from "node:path";
 import { defineConfig, Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 
+import {
+  IMAGE_MAX_BYTES,
+  IMAGE_MIME_BY_EXTENSION,
+  IMAGE_UPLOAD_ENDPOINT,
+  IMAGE_URL_PREFIX,
+  generateUniqueImageName,
+  isSafeImageName,
+  validateImageFile,
+} from "./src/features/journal/lib/imageUpload";
+
 const rootDir = dirname(fileURLToPath(import.meta.url));
 
 /**
@@ -73,11 +83,92 @@ const tradesCsvApi = (): Plugin => {
   };
 };
 
+/**
+ * Dev/preview endpoints for trade images: POST /api/trade-images stores the raw
+ * body in `assets/images/` under a unique name; GET /assets/images/<name>
+ * serves it back.
+ */
+const tradeImagesApi = (): Plugin => {
+  const dir = resolve(rootDir, "assets", "images");
+  const middleware = (
+    req: IncomingMessage,
+    res: ServerResponse,
+    next: () => void,
+  ) => {
+    const path = (req.url ?? "").split("?")[0];
+
+    if (path === IMAGE_UPLOAD_ENDPOINT) {
+      if (req.method !== "POST") {
+        res.statusCode = 405;
+        res.end();
+        return;
+      }
+      const mime = String(req.headers["content-type"] ?? "").split(";")[0];
+      const query = new URL(req.url ?? "", "http://x").searchParams;
+      const chunks: Buffer[] = [];
+      let size = 0;
+      let rejected = false;
+      const fail = (status: number, message: string) => {
+        if (rejected) return;
+        rejected = true;
+        res.statusCode = status;
+        res.setHeader("Content-Type", "application/json");
+        res.end(JSON.stringify({ error: message }));
+      };
+      const invalid = validateImageFile(mime, 0);
+      if (invalid) return fail(415, invalid);
+      req.on("data", (chunk: Buffer) => {
+        size += chunk.length;
+        if (size > IMAGE_MAX_BYTES) {
+          fail(413, "Image too large");
+          req.destroy();
+          return;
+        }
+        chunks.push(chunk);
+      });
+      req.on("end", () => {
+        if (rejected) return;
+        const name = generateUniqueImageName(query.get("name") ?? "", mime);
+        mkdirSync(dir, { recursive: true });
+        writeFileSync(resolve(dir, name), Buffer.concat(chunks), { flag: "wx" });
+        res.statusCode = 201;
+        res.setHeader("Content-Type", "application/json");
+        res.end(JSON.stringify({ url: IMAGE_URL_PREFIX + name }));
+      });
+      return;
+    }
+
+    if (path.startsWith(IMAGE_URL_PREFIX) && req.method === "GET") {
+      const name = decodeURIComponent(path.slice(IMAGE_URL_PREFIX.length));
+      const file = resolve(dir, name);
+      if (!isSafeImageName(name) || !existsSync(file)) {
+        res.statusCode = 404;
+        res.end();
+        return;
+      }
+      const ext = name.split(".").pop() ?? "";
+      res.setHeader("Content-Type", IMAGE_MIME_BY_EXTENSION[ext]);
+      res.end(readFileSync(file));
+      return;
+    }
+    next();
+  };
+  return {
+    name: "trade-images-api",
+    configureServer(server) {
+      server.middlewares.use(middleware);
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(middleware);
+    },
+  };
+};
+
 // Relative base so the built bundle works both when hosted at a web root and
 // when loaded from the `chrome-extension://<id>/` origin as an extension.
 export default defineConfig({
   base: "./",
-  plugins: [react(), copyExtensionArtifacts(), tradesCsvApi()],
+  plugins: [react(), copyExtensionArtifacts(), tradesCsvApi(), tradeImagesApi()],
   server: {
     // Vite's default host (`localhost`) resolves to `::1` on Windows and binds
     // IPv6 only, so anything reaching 127.0.0.1 gets ERR_CONNECTION_REFUSED.

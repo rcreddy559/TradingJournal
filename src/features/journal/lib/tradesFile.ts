@@ -20,6 +20,7 @@ const COLUMNS: (keyof Trade)[] = [
   "target",
   "tags",
   "screenshot",
+  "imageUrl",
   "strategyId",
   "status",
   "notes",

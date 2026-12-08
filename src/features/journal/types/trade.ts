@@ -59,6 +59,8 @@ export interface Trade {
   target?: number;
   tags?: string[];
   screenshot?: string;
+  /** URL of the uploaded image in assets/images/ (stored in trades.csv). */
+  imageUrl?: string;
   strategyId: string;
   status: TradeStatus;
   notes?: string;

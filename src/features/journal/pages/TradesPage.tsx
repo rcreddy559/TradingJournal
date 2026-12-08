@@ -575,7 +575,8 @@ function TradeCard({
     !!trade.entryReason ||
     !!trade.exitReason ||
     !!trade.lessonLearned ||
-    !!trade.screenshot;
+    !!trade.screenshot ||
+    !!trade.imageUrl;
 
   return (
     <article className={`trade-card ${isWin ? "is-win" : "is-loss"}`}>
@@ -684,9 +685,9 @@ function TradeCard({
                 <strong>Lesson:</strong> {trade.lessonLearned}
               </p>
             )}
-            {trade.screenshot && (
+            {(trade.imageUrl || trade.screenshot) && (
               <img
-                src={trade.screenshot}
+                src={trade.imageUrl || trade.screenshot}
                 alt="Trade chart"
                 className="screenshot-preview"
               />
