@@ -49,10 +49,15 @@ export const deriveNetPnl = (trade: Trade): number => {
  */
 export const calculateRMultiple = (trade: Trade): number | null => {
   if (trade.stopLoss === undefined || trade.stopLoss === null) return null;
-  const riskPerUnit = trade.buyPrice - trade.stopLoss;
-  if (riskPerUnit <= 0) return null;
-  const rewardPerUnit = trade.sellPrice - trade.buyPrice;
-  return rewardPerUnit / riskPerUnit;
+  // Short trades enter at the sell price and exit at the buy price.
+  const isShort =
+    trade.side === "SELL" ||
+    (trade.side === undefined && trade.stopLoss > trade.buyPrice);
+  const riskPerUnit = isShort
+    ? trade.stopLoss - trade.sellPrice
+    : trade.buyPrice - trade.stopLoss;
+  if (!(riskPerUnit > 0)) return null;
+  return (trade.sellPrice - trade.buyPrice) / riskPerUnit;
 };
 
 export const formatCurrency = (value: number): string => {
@@ -64,10 +69,16 @@ export const formatCurrency = (value: number): string => {
 };
 
 const chronological = (trades: Trade[]): Trade[] => {
+  // Unparseable dates sort last; Array.sort is stable so ties keep input order.
+  const timeOf = (t: Trade): number => {
+    const time = new Date(t.entryTime || t.tradeDate).getTime();
+    return Number.isNaN(time) ? Infinity : time;
+  };
   return [...trades].sort((a, b) => {
-    const aTime = new Date(a.entryTime || a.tradeDate).getTime();
-    const bTime = new Date(b.entryTime || b.tradeDate).getTime();
-    return aTime - bTime;
+    const aTime = timeOf(a);
+    const bTime = timeOf(b);
+    if (aTime === bTime) return 0;
+    return aTime < bTime ? -1 : 1;
   });
 };
 
